@@ -338,6 +338,25 @@
 				</div>
 				<div class="big">$0<small>a month</small></div>
 			</article>
+			<article class="tile t-boost">
+				<div class="tx">
+					<h3>Boost: we run the ads</h3>
+					<p>Set a weekly budget and Scoo advertises for you on Facebook, Instagram and Google. The calls come to you first, priced per call and shown before you take one. No ad accounts, nothing to design.</p>
+					<p>Pros who are growing fast get complimentary boosts, on us.</p>
+					<span class="tag soon">Coming soon</span>
+				</div>
+				<div class="ui boost" aria-label="Example Boost settings">
+					<div class="ui-top">Boost</div>
+					<div class="bud">
+						<span>Weekly budget</span>
+						<b>$300</b>
+					</div>
+					<div class="meter" aria-hidden="true"><i></i></div>
+					<div class="rl"><span>Facebook and Instagram</span><i class="sw"></i></div>
+					<div class="rl"><span>Google</span><i class="sw"></i></div>
+					<div class="gift"><span class="spark" aria-hidden="true">✦</span><span><b>Trending pro.</b> Scoo added a complimentary boost this week.</span></div>
+				</div>
+			</article>
 		</div>
 		<p class="note">Product previews use example names and numbers.</p>
 	</section>
@@ -391,6 +410,10 @@
 
 	<section class="faq" aria-labelledby="faq-title">
 		<h2 id="faq-title">Questions</h2>
+		<details>
+			<summary>What is Boost?</summary>
+			<p>Coming soon: you set a weekly budget, and Scoo runs ads for your trade in your area and sends you the calls first. You pay per call, see the price before you take it, and can pause any time. Pros who are growing fast on Scoo get complimentary boosts that we pay for.</p>
+		</details>
 		<details>
 			<summary>Is the AI receptionist really free?</summary>
 			<p>
@@ -932,13 +955,91 @@
 	.t-pay {
 		grid-column: span 3;
 	}
+	.t-boost {
+		grid-column: span 6;
+		flex-direction: row;
+		align-items: stretch;
+		gap: clamp(18px, 3vw, 36px);
+	}
+	.t-boost .tx {
+		flex: 1 1 50%;
+		display: flex;
+		flex-direction: column;
+	}
+	.t-boost .tx p + p {
+		color: var(--ink);
+		font-weight: 500;
+	}
+	.t-boost .ui {
+		flex: 1 1 50%;
+		display: grid;
+		gap: 12px;
+		align-content: start;
+	}
+	.tag.soon {
+		margin-top: 18px;
+	}
+	.bud {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+	}
+	.bud span {
+		color: var(--muted);
+	}
+	.bud b {
+		font-size: 30px;
+		font-weight: 300;
+		letter-spacing: -0.03em;
+	}
+	.meter {
+		height: 8px;
+		border-radius: 99px;
+		background: var(--tile);
+		position: relative;
+	}
+	.meter i {
+		position: absolute;
+		inset: 0 40% 0 0;
+		border-radius: 99px;
+		background: var(--accent);
+	}
+	.meter i::after {
+		content: '';
+		position: absolute;
+		right: -9px;
+		top: -5px;
+		width: 18px;
+		height: 18px;
+		border-radius: 99px;
+		background: var(--bg);
+		border: 2px solid var(--accent);
+	}
+	.gift {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		background: var(--glow);
+		border-radius: 14px;
+		padding: 10px 12px;
+		line-height: 1.4;
+	}
+	.gift b {
+		font-weight: 600;
+	}
+	.spark {
+		color: var(--accent);
+		font-size: 16px;
+		line-height: 1.2;
+	}
 	@media (max-width: 1000px) {
 		.bento {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.tile,
 		.t-recep,
-		.t-opps {
+		.t-opps,
+		.t-boost {
 			grid-column: span 2;
 			grid-row: auto;
 		}
@@ -959,6 +1060,13 @@
 		}
 		.t-recep .tag {
 			margin-top: 14px;
+		}
+		.t-boost {
+			flex-direction: column;
+		}
+		.t-boost .tx,
+		.t-boost .ui {
+			flex: none;
 		}
 		.t-rules,
 		.t-prof,
