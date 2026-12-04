@@ -202,7 +202,7 @@
 			if (!step) return;
 			skipSearch = true;
 			need ??= { text: 'My water heater is leaking', cat: 'plumber', noun: 'a plumber' };
-			zipText = '75201';
+			zipText = '75093';
 			await tick();
 			if (step === 1) show({ step: 'zip' });
 			if (step >= 2) zipForm?.requestSubmit();
